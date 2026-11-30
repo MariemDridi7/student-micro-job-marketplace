@@ -1,0 +1,8 @@
+<div class="container">
+  <h2>Tous les Jobs</h2>
+  <div *ngFor="let job of jobs" class="card">
+    <h3>{{ job.title }}</h3>
+    <p>{{ job.description }}</p>
+    <p><strong>Budget :</strong> {{ job.budget }} €</p>
+  </div>
+</div>

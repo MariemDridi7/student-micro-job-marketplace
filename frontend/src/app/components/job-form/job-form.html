@@ -1,0 +1,10 @@
+<div class="container">
+  <h2>Publier un Job</h2>
+  <form [formGroup]="jobForm" (ngSubmit)="onSubmit()">
+    <input formControlName="title" placeholder="Titre du job">
+    <textarea formControlName="description" placeholder="Description (min 20 caractères)"></textarea>
+    <input type="number" formControlName="budget" placeholder="Budget (min 5€)">
+    <input type="date" formControlName="deadline">
+    <button type="submit" [disabled]="jobForm.invalid">Publier</button>
+  </form>
+</div>
