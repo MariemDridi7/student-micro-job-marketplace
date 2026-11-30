@@ -1,0 +1,63 @@
+.navbar {
+  background-color: white;
+  padding: 20px 40px;
+  border-radius: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  box-shadow: 0 6px 20px rgba(216, 180, 226, 0.2);
+  width: 100%;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.logo {
+  font-size: 28px; /* Grand titre */
+  font-weight: 700;
+  color: var(--violet-fonce);
+  letter-spacing: 1px;
+}
+
+.liens {
+  display: flex;
+  gap: 15px;
+}
+
+.liens a {
+  text-decoration: none;
+  color: var(--texte-principal);
+  font-weight: 600;
+  font-size: 16px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  transition: all 0.3s;
+}
+
+.liens a:hover, .liens a.actif {
+  background-color: var(--rose-bebe);
+  color: var(--violet-fonce);
+}
+
+/* Le bouton "Publier un job" dans la navbar */
+.btn-primary-nav {
+  background-color: var(--violet-pastel);
+  color: white !important;
+}
+
+.btn-primary-nav:hover {
+  background-color: var(--violet-fonce) !important;
+}
+
+/* Le bouton avec contour pour "Voir les offres" */
+.btn-outline-nav {
+  border: 2px solid var(--violet-pastel) !important;
+  color: var(--violet-fonce) !important;
+  background-color: transparent;
+}
+
+.btn-outline-nav:hover {
+  background-color: var(--rose-bebe) !important;
+  border-color: var(--violet-fonce) !important;
+}

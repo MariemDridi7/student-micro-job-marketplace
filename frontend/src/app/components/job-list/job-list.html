@@ -1,0 +1,37 @@
+<div class="liste-container">
+  
+  <div class="header-section">
+    <h2>🌸 Découvrez les Jobs disponibles 🌸</h2>
+  </div>
+
+  <!-- Message de chargement -->
+  <p *ngIf="isLoading" style="text-align: center; color: var(--violet-fonce); font-size: 18px; margin-bottom: 20px;">
+    ⏳ Chargement des offres en cours...
+  </p>
+
+  <!-- Message d'erreur si le backend est éteint -->
+  <p *ngIf="errorMessage" style="text-align: center; color: #d81b60; font-weight: bold;">
+    {{ errorMessage }}
+  </p>
+
+  <!-- La grille des jobs -->
+  <div class="grille" *ngIf="!isLoading && !errorMessage">
+    <div *ngFor="let job of jobs" class="carte">
+      <h3>{{ job.title }}</h3>
+      <p class="desc">{{ job.description }}</p>
+      <div class="infos">
+        <span class="budget">💰 {{ job.budget }} DT</span>
+        <span class="date" *ngIf="job.deadline">📅 {{ job.deadline | date:'dd/MM/yyyy' }}</span>
+      </div>
+      <div class="actions">
+        <button class="btn-delete" (click)="deleteJob(job._id)">🗑️ Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message si la base de données est vide -->
+  <p *ngIf="!isLoading && jobs.length === 0 && !errorMessage" class="vide">
+    Aucun job pour le moment. Soyez la première à en publier un ! ✨
+  </p>
+
+</div>
