@@ -1,0 +1,82 @@
+/* On centre tout le conteneur sur la page */
+.form-container {
+  background: white;
+  padding: 60px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(216, 180, 226, 0.4);
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto; /* Centre le bloc horizontalement */
+  margin-top: 50px; /* Le descend un peu du haut de la page */
+}
+
+h2 {
+  color: var(--violet-fonce);
+  text-align: center;
+  margin-bottom: 50px;
+  font-size: 36px; /* Titre beaucoup plus grand */
+  font-weight: 700;
+}
+
+/* Le tableau pour organiser */
+.form-table {
+  width: 100%;
+  border-spacing: 0 30px; /* Grand espace entre les lignes */
+}
+
+.label-col {
+  width: 35%;
+  text-align: right; /* Aligne le texte contre les cases */
+  padding-right: 30px;
+}
+
+label {
+  font-size: 20px; /* Écriture plus grande */
+  font-weight: 700; /* Met en gras */
+  color: var(--violet-fonce);
+}
+
+/* Les cases à remplir */
+input, textarea {
+  width: 100%;
+  padding: 18px 20px;
+  border: 2px solid var(--rose-fonce);
+  border-radius: 12px;
+  font-size: 18px; /* Écriture plus grande */
+  font-family: 'Poppins', sans-serif;
+  outline: none;
+  transition: all 0.3s;
+  background-color: #fafafa;
+  color: var(--texte-principal);
+}
+
+input:focus, textarea:focus {
+  border-color: var(--violet-pastel);
+  box-shadow: 0 0 12px rgba(216, 180, 226, 0.6);
+  background-color: white;
+}
+
+/* Le bouton */
+.btn-publier {
+  width: 100%;
+  padding: 20px;
+  background-color: var(--violet-pastel);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 22px; /* Bouton plus grand */
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-publier:hover:not(:disabled) {
+  background-color: var(--violet-fonce);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(142, 36, 170, 0.3);
+}
+
+.btn-publier:disabled {
+  background-color: #e0e0e0;
+  cursor: not-allowed;
+}

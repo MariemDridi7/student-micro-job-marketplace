@@ -1,10 +1,38 @@
-<div class="container">
-  <h2>Publier un Job</h2>
+<div class="form-container">
+  <h2>✨ Publier un nouveau Job ✨</h2>
+  
   <form [formGroup]="jobForm" (ngSubmit)="onSubmit()">
-    <input formControlName="title" placeholder="Titre du job">
-    <textarea formControlName="description" placeholder="Description (min 20 caractères)"></textarea>
-    <input type="number" formControlName="budget" placeholder="Budget (min 5€)">
-    <input type="date" formControlName="deadline">
-    <button type="submit" [disabled]="jobForm.invalid">Publier</button>
+    
+    <table class="form-table">
+      <tr>
+        <td class="label-col"><label>Titre du job</label></td>
+        <td><input type="text" formControlName="title" placeholder="Ex: Création d'un logo"></td>
+      </tr>
+      
+      <tr>
+        <td class="label-col"><label>Description détaillée</label></td>
+        <td><textarea formControlName="description" rows="5" placeholder="Décrivez votre besoin (min 20 caractères)"></textarea></td>
+      </tr>
+      
+      <tr>
+        <td class="label-col"><label>Budget (DT)</label></td>
+        <td><input type="number" formControlName="budget" placeholder="Ex: 50"></td>
+      </tr>
+      
+      <tr>
+        <td class="label-col"><label>Date limite</label></td>
+        <td><input type="date" formControlName="deadline"></td>
+      </tr>
+      
+      <tr>
+        <td></td>
+        <td>
+          <button type="submit" [disabled]="jobForm.invalid" class="btn-publier">
+            Publier l'annonce 🚀
+          </button>
+        </td>
+      </tr>
+    </table>
+    
   </form>
 </div>

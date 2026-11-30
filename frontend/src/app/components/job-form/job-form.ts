@@ -8,7 +8,8 @@ import { CommonModule } from '@angular/common';
   selector: 'app-job-form',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
-  templateUrl: './job-form.html'
+  templateUrl: './job-form.html',
+  styleUrl: './job-form.css'
 })
 export class JobFormComponent {
   jobForm: FormGroup;
@@ -25,9 +26,21 @@ export class JobFormComponent {
 
   onSubmit() {
     if (this.jobForm.valid) {
-      this.jobService.createJob(this.jobForm.value).subscribe({
+      // On récupère les données du formulaire
+      const jobData = { ...this.jobForm.value };
+      
+      // On convertit la date en format standard
+      if (jobData.deadline) {
+        jobData.deadline = new Date(jobData.deadline).toISOString();
+      }
+
+      // On envoie au backend
+      this.jobService.createJob(jobData).subscribe({
         next: () => this.router.navigate(['/jobs']),
-        error: (err) => alert('Erreur lors de la création')
+        error: (err) => {
+          console.error(err); 
+          alert('Erreur : ' + (err.error?.message || 'Erreur inconnue')); 
+        }
       });
     }
   }

@@ -1,1 +1,24 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+  --rose-bebe: #FFF0F5;      
+  --rose-fonce: #F8BBD0;     
+  --violet-pastel: #D8B4E2;  
+  --violet-fonce: #8E24AA;   
+  --texte-principal: #4A4A4A; 
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--rose-bebe);
+  color: var(--texte-principal);
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
